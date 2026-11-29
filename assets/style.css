@@ -912,6 +912,21 @@ select:focus {
 
 .comment { color: var(--text-muted); }
 
+/* Kommentar kopieren (Tagesliste) */
+.btn-copy-comment {
+    display: inline-flex; align-items: center; justify-content: center;
+    vertical-align: middle;
+    margin-left: 4px; padding: 4px; min-width: 24px; min-height: 24px;
+    border: 0; border-radius: 4px; background: transparent;
+    color: var(--text-muted); cursor: pointer; opacity: .6;
+}
+.btn-copy-comment:hover, .btn-copy-comment:focus-visible { opacity: 1; background: rgba(127,127,127,.15); }
+.btn-copy-comment svg { fill: currentColor; }
+.btn-copy-comment .ico-check { display: none; }
+.btn-copy-comment.is-copied { opacity: 1; color: var(--success, #2e9d4f); }
+.btn-copy-comment.is-copied .ico-copy  { display: none; }
+.btn-copy-comment.is-copied .ico-check { display: inline; }
+
 .project-tag {
     display: inline-block;
     margin-left: 6px;

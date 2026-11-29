@@ -1189,3 +1189,35 @@ document.addEventListener('DOMContentLoaded', () => {
         persistOrderDrag(tbody, dragged);
     });
 });
+
+// Kommentar eines Zeiteintrags in die Zwischenablage kopieren
+async function copyComment(btn) {
+    const text = btn.dataset.comment || '';
+    let ok = false;
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+        }
+    } catch (e) { /* Fallback unten */ }
+    if (!ok) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        ta.remove();
+    }
+    if (!ok) return;
+    const oldTitle = btn.title;
+    btn.classList.add('is-copied');
+    btn.title = btn.dataset.copied || oldTitle;
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => {
+        btn.classList.remove('is-copied');
+        btn.title = oldTitle;
+    }, 1500);
+}
