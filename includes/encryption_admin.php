@@ -24,11 +24,11 @@ function encTargets(): array
     $tables = [
         'tm_customers' => ['id', [
             'billing_name', 'billing_street', 'billing_zip', 'billing_city', 'billing_email',
-            'billing_email_cc', 'billing_tax_id', 'phone_landline', 'phone_mobile',
+            'billing_email_cc', 'billing_tax_id', 'buyer_reference', 'phone_landline', 'phone_mobile',
             'contact_first_name', 'contact_last_name', 'invoice_text',
             'mail_template_html', 'mail_template_plain',
         ]],
-        'tm_invoices'    => ['id', ['invoice_text', 'mail_template_html', 'mail_template_plain']],
+        'tm_invoices'    => ['id', ['invoice_text', 'mail_template_html', 'mail_template_plain', 'buyer_reference']],
         'tm_mail_spool'  => ['id', ['subject', 'recipient', 'html_body', 'text_body']],
         'tm_orders'      => ['id', ['body']],
         'tm_order_files' => ['id', ['original_name']],

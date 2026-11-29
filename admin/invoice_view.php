@@ -8,7 +8,7 @@ $stmt = db()->prepare(
     'SELECT i.id, i.invoice_number, i.total_minutes, i.amount_net, i.amount_gross,
             i.pdf_file, i.created_at,
             i.invoice_date, i.period_start, i.period_end,
-            i.invoice_mode, i.invoice_text, i.tax_rate, i.hourly_rate AS stored_rate,
+            i.invoice_mode, i.invoice_text, i.tax_rate, i.hourly_rate AS stored_rate, i.buyer_reference,
             c.id AS customer_id, c.name AS customer_name,
             c.billing_name, c.billing_street, c.billing_zip, c.billing_city,
             c.billing_email, c.billing_tax_id,
@@ -254,6 +254,9 @@ $td = fn(string $k, array $p = []): string => tLang($k, $docLang, $p);
             <?php endif; ?>
             <?php if ($invoice['billing_tax_id']): ?>
                 <p style="margin-top:6px"><?= h($td('invoiceDoc.vatId')) ?>: <?= h($invoice['billing_tax_id']) ?></p>
+            <?php endif; ?>
+            <?php if (!empty($invoice['buyer_reference'])): ?>
+                <p><?= h($td('invoiceDoc.buyerRef')) ?>: <?= h($invoice['buyer_reference']) ?></p>
             <?php endif; ?>
         </div>
 

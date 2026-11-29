@@ -188,6 +188,11 @@ class InvoiceGenerator
             if (!empty($this->customer['billing_tax_id'])) {
                 $doc->addDocumentBuyerVATRegistrationNumber($this->customer['billing_tax_id']);
             }
+            // BT-10 Käuferreferenz (z. B. Leitweg-ID), nur wenn gepflegt
+            $buyerRef = trim((string)($this->customer['buyer_reference'] ?? ''));
+            if ($buyerRef !== '') {
+                $doc->setDocumentBuyerReference($buyerRef);
+            }
 
             $doc->addDocumentPaymentTerm(
                 $this->td('invoiceDoc.paymentTerm', ['days' => $this->paymentDays]),
@@ -349,6 +354,9 @@ table           { border-collapse: collapse; }
   <?php endif; ?>
   <?php if ($customer['billing_tax_id']): ?>
   <p style="margin-top:6px"><?= $esc($this->td('invoiceDoc.vatId')) ?>: <?= $esc($customer['billing_tax_id']) ?></p>
+  <?php endif; ?>
+  <?php if (trim((string)($customer['buyer_reference'] ?? '')) !== ''): ?>
+  <p><?= $esc($this->td('invoiceDoc.buyerRef')) ?>: <?= $esc(trim($customer['buyer_reference'])) ?></p>
   <?php endif; ?>
 </div>
 

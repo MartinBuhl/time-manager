@@ -293,6 +293,7 @@ switch ($action) {
         $billingEmail  = trim($_POST['billing_email']  ?? '');
         $billingEmailCcRaw = trim($_POST['billing_email_cc'] ?? '');
         $billingTaxId      = trim($_POST['billing_tax_id']      ?? '');
+        $buyerReference    = mb_substr(trim($_POST['buyer_reference'] ?? ''), 0, 200);
         $phoneLandline     = trim($_POST['phone_landline']       ?? '');
         $phoneMobile       = trim($_POST['phone_mobile']         ?? '');
         $contactFirstName  = trim($_POST['contact_first_name']  ?? '');
@@ -330,7 +331,7 @@ switch ($action) {
 
         $stmt = db()->prepare(
             'UPDATE tm_customers SET name=?, billable=?, billing_name=?, billing_street=?, billing_zip=?,
-             billing_city=?, billing_email=?, billing_email_cc=?, billing_tax_id=?,
+             billing_city=?, billing_email=?, billing_email_cc=?, billing_tax_id=?, buyer_reference=?,
              phone_landline=?, phone_mobile=?,
              contact_first_name=?, contact_last_name=?, contact_on_invoice=?,
              hourly_rate=?, invoice_mode=?, invoice_text=?,
@@ -346,6 +347,7 @@ switch ($action) {
             encField($billingEmail  ?: null),
             encField($billingEmailCc),
             encField($billingTaxId  ?: null),
+            encField($buyerReference !== '' ? $buyerReference : null),
             encField($phoneLandline ?: null),
             encField($phoneMobile   ?: null),
             encField($contactFirstName ?: null),
@@ -373,7 +375,7 @@ switch ($action) {
 
         $stmt = db()->prepare(
             'SELECT id, name, billing_name, billing_street, billing_zip, billing_city,
-                    billing_email, billing_tax_id,
+                    billing_email, billing_tax_id, buyer_reference,
                     contact_first_name, contact_last_name, contact_on_invoice,
                     hourly_rate, projects, invoice_mode, invoice_text,
                     mail_template_html, mail_template_plain
@@ -467,8 +469,8 @@ switch ($action) {
              (customer_id, invoice_date, period_start, period_end, invoice_mode, invoice_text,
               mail_template_html, mail_template_plain,
               tax_rate, hourly_rate, invoice_number, invoice_seq, total_minutes,
-              amount_net, amount_gross, status)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+              amount_net, amount_gross, status, buyer_reference)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
         );
         $stmt->execute([
             $customerId, $invoiceDate, $periodStart, $periodEnd,
@@ -477,6 +479,7 @@ switch ($action) {
             $taxRate, $rate,
             $invoiceNumber, $nextSeq, $billedMinutes,
             $amountNet, $amountGross, 'erstellt',
+            encField(trim((string)($customer['buyer_reference'] ?? '')) ?: null),
         ]);
         $invoiceId = (int)db()->lastInsertId();
 
@@ -551,7 +554,7 @@ switch ($action) {
         $stmt = db()->prepare(
             'SELECT id, name, active, billable, projects,
                     billing_name, billing_street, billing_zip, billing_city,
-                    billing_email, billing_email_cc, billing_tax_id,
+                    billing_email, billing_email_cc, billing_tax_id, buyer_reference,
                     phone_landline, phone_mobile,
                     contact_first_name, contact_last_name, contact_on_invoice,
                     hourly_rate, invoice_mode, invoice_text,
@@ -1069,7 +1072,7 @@ switch ($action) {
 
         // Stammdaten der Rechnung (nicht aktuelle Kundendaten) verwenden
         $stmt = db()->prepare(
-            'SELECT i.invoice_mode, i.invoice_text, i.hourly_rate,
+            'SELECT i.invoice_mode, i.invoice_text, i.hourly_rate, i.buyer_reference,
                     c.name, c.billing_name, c.billing_street, c.billing_zip, c.billing_city,
                     c.billing_email, c.billing_tax_id,
                     c.contact_first_name, c.contact_last_name, c.contact_on_invoice,
@@ -1127,7 +1130,7 @@ switch ($action) {
         $stmt = db()->prepare(
             'SELECT i.id, i.invoice_number, i.invoice_mode, i.invoice_text,
                     i.mail_template_html, i.mail_template_plain,
-                    i.hourly_rate, i.amount_gross,
+                    i.hourly_rate, i.amount_gross, i.buyer_reference,
                     c.id AS customer_id,
                     c.name, c.billing_name, c.billing_street, c.billing_zip, c.billing_city,
                     c.billing_email, c.billing_tax_id,

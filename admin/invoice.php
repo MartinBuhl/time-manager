@@ -9,7 +9,7 @@ if (!$customerId) {
 
 $stmt = db()->prepare(
     'SELECT id, name, billing_name, billing_street, billing_zip, billing_city,
-            billing_email, billing_tax_id,
+            billing_email, billing_tax_id, buyer_reference,
             contact_first_name, contact_last_name, contact_on_invoice,
             hourly_rate, projects, invoice_mode, invoice_text
      FROM tm_customers WHERE id = ? LIMIT 1'
@@ -419,6 +419,9 @@ $td = fn(string $k, array $p = []): string => tLang($k, $docLang, $p);
             <?php endif; ?>
             <?php if ($customer['billing_tax_id']): ?>
                 <p style="margin-top:6px"><?= h($td('invoiceDoc.vatId')) ?>: <?= h($customer['billing_tax_id']) ?></p>
+            <?php endif; ?>
+            <?php if (!empty($customer['buyer_reference'])): ?>
+                <p><?= h($td('invoiceDoc.buyerRef')) ?>: <?= h($customer['buyer_reference']) ?></p>
             <?php endif; ?>
         </div>
 

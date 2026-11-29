@@ -72,6 +72,8 @@ return [
     'entries.minShort'          => 'min',
     'entries.setEndNow'         => 'Set current time as end',
     'entries.commentPlaceholder'=> 'Comment',
+    'entries.copyComment'   => 'Copy comment',
+    'entries.commentCopied' => 'Comment copied',
     'entries.startPlaceholder'  => 'Start: YYYY-MM-DD HH:MM:SS',
     'entries.endPlaceholder'    => 'End: YYYY-MM-DD HH:MM:SS',
 
@@ -426,6 +428,9 @@ return [
     'customers.fEmail'          => 'Email (invoice)',
     'customers.fEmailCc'        => 'Invoice email copy recipients (comma-separated)',
     'customers.fTaxId'          => 'Tax number / VAT ID',
+    'customers.fBuyerRef'       => 'Buyer reference / routing ID',
+    'customers.fBuyerRefPh'     => 'e.g. order no. or Leitweg-ID',
+    'customers.fBuyerRefHint'   => 'Printed on the invoice as "Your reference" and included in the e-invoice as BT-10 (Buyer Reference). For German public authorities enter the Leitweg-ID.',
     'customers.fLandline'       => 'Landline',
     'customers.fMobile'         => 'Mobile',
     'customers.fContactFirst'   => 'Contact first name',
@@ -1091,6 +1096,7 @@ Please don\'t forget. Once paid, mark it as "Paid" or "Done" under "Payments" in
 
     // Invoice document (PDF + preview) – language = default_lang
     'invoiceDoc.vatId'           => 'VAT ID',
+    'invoiceDoc.buyerRef'        => 'Your reference',
     'invoiceDoc.attn'            => 'Attn.',
     'invoiceDoc.invoiceNo'       => 'Invoice No.',
     'invoiceDoc.period'          => 'Period',

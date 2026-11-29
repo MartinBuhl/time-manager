@@ -72,6 +72,8 @@ return [
     'entries.minShort'          => 'Min.',
     'entries.setEndNow'         => 'Aktuelle Zeit als Ende einsetzen',
     'entries.commentPlaceholder'=> 'Kommentar',
+    'entries.copyComment'   => 'Kommentar kopieren',
+    'entries.commentCopied' => 'Kommentar kopiert',
     'entries.startPlaceholder'  => 'Start: YYYY-MM-DD HH:MM:SS',
     'entries.endPlaceholder'    => 'Ende: YYYY-MM-DD HH:MM:SS',
 
@@ -427,6 +429,9 @@ return [
     'customers.fEmail'          => 'E-Mail (Rechnung)',
     'customers.fEmailCc'        => 'E-Mails Rechnung Kopie Empfänger (kommagetrennt)',
     'customers.fTaxId'          => 'Steuernummer / USt-IdNr.',
+    'customers.fBuyerRef'       => 'Käuferreferenz / Leitweg-ID',
+    'customers.fBuyerRefPh'     => 'z. B. Bestellnr. oder Leitweg-ID',
+    'customers.fBuyerRefHint'   => 'Erscheint auf der Rechnung als „Ihre Referenz“ und in der E-Rechnung als BT-10 (Buyer Reference). Bei Behörden die Leitweg-ID eintragen.',
     'customers.fLandline'       => 'Festnetz',
     'customers.fMobile'         => 'Mobil',
     'customers.fContactFirst'   => 'Ansprechpartner Vorname',
@@ -1092,6 +1097,7 @@ Bitte nicht vergessen. Sobald die Zahlung erledigt ist, im Time Manager unter �
 
     // Rechnungsdokument (PDF + Vorschau) – Sprache = default_lang
     'invoiceDoc.vatId'           => 'USt-IdNr.',
+    'invoiceDoc.buyerRef'        => 'Ihre Referenz',
     'invoiceDoc.attn'            => 'z. Hd.',
     'invoiceDoc.invoiceNo'       => 'Rechnung Nr.',
     'invoiceDoc.period'          => 'Zeitraum',

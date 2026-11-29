@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS `tm_customers` (
     `billing_email`   VARCHAR(255)           DEFAULT NULL,
     `billing_email_cc` VARCHAR(500)          DEFAULT NULL,
     `billing_tax_id`        VARCHAR(50)   DEFAULT NULL,
+    `buyer_reference`       TEXT          DEFAULT NULL,
     `phone_landline`        VARCHAR(50)   DEFAULT NULL,
     `phone_mobile`          VARCHAR(50)   DEFAULT NULL,
     `contact_first_name`    VARCHAR(100)  DEFAULT NULL,
@@ -108,6 +109,7 @@ CREATE TABLE IF NOT EXISTS `tm_invoices` (
     `amount_net`     DECIMAL(10,2) NOT NULL DEFAULT 0.00,
     `amount_gross`   DECIMAL(10,2) NOT NULL DEFAULT 0.00,
     `pdf_file`       VARCHAR(255)           DEFAULT NULL,
+    `buyer_reference` TEXT                  DEFAULT NULL,
     `created_at`     DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     KEY `idx_customer_id` (`customer_id`)

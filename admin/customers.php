@@ -310,6 +310,7 @@ $customers = $stmt->fetchAll();
             <div><label><?= h(t('customers.fEmail')) ?></label><input type="email" id="e-email" maxlength="255"></div>
             <div class="full"><label><?= h(t('customers.fEmailCc')) ?></label><input type="text" id="e-email-cc" maxlength="500" placeholder="kopie1@example.com, kopie2@example.com"></div>
             <div><label><?= h(t('customers.fTaxId')) ?></label><input type="text" id="e-tax-id" maxlength="50"></div>
+            <div><label><?= h(t('customers.fBuyerRef')) ?></label><input type="text" id="e-buyer-ref" maxlength="200" title="<?= h(t('customers.fBuyerRefHint')) ?>" placeholder="<?= h(t('customers.fBuyerRefPh')) ?>"></div>
             <div><label><?= h(t('customers.fLandline')) ?></label><input type="text" id="e-phone-landline" maxlength="50"></div>
             <div><label><?= h(t('customers.fMobile')) ?></label><input type="text" id="e-phone-mobile" maxlength="50"></div>
             <div><label><?= h(t('customers.fContactFirst')) ?></label><input type="text" id="e-contact-first" maxlength="100"></div>
@@ -466,6 +467,7 @@ async function openEdit(cid) {
     document.getElementById('e-email').value                 = c.billing_email       || '';
     document.getElementById('e-email-cc').value              = c.billing_email_cc    || '';
     document.getElementById('e-tax-id').value                = c.billing_tax_id      || '';
+    document.getElementById('e-buyer-ref').value             = c.buyer_reference     || '';
     document.getElementById('e-phone-landline').value        = c.phone_landline      || '';
     document.getElementById('e-phone-mobile').value          = c.phone_mobile        || '';
     document.getElementById('e-contact-first').value         = c.contact_first_name  || '';
@@ -753,6 +755,7 @@ async function saveFullCustomer() {
         billing_email:      document.getElementById('e-email').value.trim(),
         billing_email_cc:   document.getElementById('e-email-cc').value.trim(),
         billing_tax_id:     document.getElementById('e-tax-id').value.trim(),
+        buyer_reference:    document.getElementById('e-buyer-ref').value.trim(),
         phone_landline:     document.getElementById('e-phone-landline').value.trim(),
         phone_mobile:       document.getElementById('e-phone-mobile').value.trim(),
         contact_first_name: document.getElementById('e-contact-first').value.trim(),
