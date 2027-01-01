@@ -68,3 +68,27 @@ function entryIsBillable(?int $customerId, string $activity, ?string $comment): 
     $stmt->execute([$customerId, $activity, $comment]);
     return $stmt->fetchColumn() === false ? 1 : 0;
 }
+
+/**
+ * Nächste Rechnungsnummer ermitteln: [Präfix + laufende Zahl, laufende Zahl].
+ * Mit „invoice_number_yearly“ zählt nur das Jahr von $invoiceDate; die erste
+ * Rechnung eines Jahres erhält den Startwert.
+ */
+function nextInvoiceNumber(?string $invoiceDate = null): array
+{
+    $prefix = cfg('invoice_number_prefix', 'RE-');
+    $start  = max(1, (int)cfg('invoice_number_start', '1'));
+    if (cfg('invoice_number_yearly', '0') === '1') {
+        $year = (int)substr($invoiceDate ?? date('Y-m-d'), 0, 4);
+        $stmt = db()->prepare(
+            'SELECT COALESCE(MAX(invoice_seq), 0) FROM tm_invoices
+             WHERE YEAR(COALESCE(invoice_date, created_at)) = ?'
+        );
+        $stmt->execute([$year]);
+        $max = (int)$stmt->fetchColumn();
+    } else {
+        $max = (int)db()->query('SELECT COALESCE(MAX(invoice_seq), 0) FROM tm_invoices')->fetchColumn();
+    }
+    $seq = $max > 0 ? $max + 1 : $start;
+    return [$prefix . $seq, $seq];
+}

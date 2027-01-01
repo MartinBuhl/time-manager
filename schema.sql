@@ -253,6 +253,7 @@ INSERT IGNORE INTO `tm_configuration`
 ('invoice_payment_days',   '14',     2,  30),
 ('invoice_number_prefix',  'RE-',    2,  40),
 ('invoice_number_start',   '1',      2,  50),
+('invoice_number_yearly',  '0',      2,  55),
 ('invoice_mail_subject',   'Rechnung {project} – {time}', 2, 60),
 ('invoice_mail_bcc',       '',                            2, 65),
 ('invoice_general_info',   '',                            2, 66),

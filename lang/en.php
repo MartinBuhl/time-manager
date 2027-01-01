@@ -343,6 +343,8 @@ return [
     'cfg.label.invoice_payment_days'   => 'Payment term (days)',
     'cfg.label.invoice_number_prefix'  => 'Invoice number prefix',
     'cfg.label.invoice_number_start'   => 'Invoice number start',
+    'cfg.label.invoice_number_yearly'  => 'Restart invoice number yearly',
+    'cfg.hint.invoice_number_yearly'   => 'Restart every year: the first invoice of a year gets the start value (e.g. 101), then numbering continues within that year.',
     'cfg.label.invoice_mail_subject'   => 'Invoice email subject — placeholders: {project}, {time}',
     'cfg.label.invoice_mail_bcc'       => 'Copy of invoice emails to (BCC) — delivered as a copy when sending from the mail spool',
     'cfg.label.invoice_general_info'   => 'General info on all invoices — appears below the total (PDF and preview)',

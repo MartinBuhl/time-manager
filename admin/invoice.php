@@ -113,11 +113,7 @@ if ($invoiceText !== '') {
     $invoiceText = str_replace('{project}', $firstProject, $invoiceText);
 }
 
-$invPrefix     = cfg('invoice_number_prefix', 'RE-');
-$invStart      = max(1, (int)cfg('invoice_number_start', '1'));
-$invSeq        = (int)db()->query('SELECT COALESCE(MAX(invoice_seq), 0) FROM tm_invoices')->fetchColumn();
-$invNextSeq    = $invSeq > 0 ? $invSeq + 1 : $invStart;
-$invoiceNumber = $invPrefix . $invNextSeq;
+[$invoiceNumber] = nextInvoiceNumber(date('Y-m-d'));
 
 function fmtEur(float $v): string {
     return number_format($v, 2, ',', '.') . ' €';

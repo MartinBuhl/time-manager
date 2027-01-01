@@ -344,6 +344,8 @@ return [
     'cfg.label.invoice_payment_days'   => 'Zahlungsziel (Tage)',
     'cfg.label.invoice_number_prefix'  => 'Rechnungsnummer Prefix',
     'cfg.label.invoice_number_start'   => 'Rechnungsnummer Start',
+    'cfg.label.invoice_number_yearly'  => 'Rechnungsnummer jährlich neu',
+    'cfg.hint.invoice_number_yearly'   => 'Jedes Jahr neu beginnen: Die erste Rechnung eines Jahres erhält den Startwert (z. B. 101), danach wird innerhalb des Jahres weitergezählt.',
     'cfg.label.invoice_mail_subject'   => 'E-Mail Betreff für Rechnungen — Platzhalter: {project}, {time}',
     'cfg.label.invoice_mail_bcc'       => 'Kopie der Rechnungsmails an (BCC) — wird beim Versand aus dem Mailspool als Kopie zugestellt',
     'cfg.label.invoice_general_info'   => 'Allgemeine Info auf allen Rechnungen — erscheint unter dem Gesamtbetrag (PDF und Vorschau)',

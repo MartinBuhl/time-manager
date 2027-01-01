@@ -66,6 +66,8 @@ $groups = [
             ['key' => 'invoice_payment_days',   'label' => t('cfg.label.invoice_payment_days'),        'type' => 'text', 'width' => 'half'],
             ['key' => 'invoice_number_prefix',  'label' => t('cfg.label.invoice_number_prefix'),     'type' => 'text', 'width' => 'half'],
             ['key' => 'invoice_number_start',   'label' => t('cfg.label.invoice_number_start'),      'type' => 'text', 'width' => 'half'],
+            ['key' => 'invoice_number_yearly',  'label' => t('cfg.label.invoice_number_yearly'),     'type' => 'checkbox',
+                'text' => t('cfg.hint.invoice_number_yearly')],
             ['key' => 'invoice_mail_subject',   'label' => t('cfg.label.invoice_mail_subject'), 'type' => 'text'],
             ['key' => 'invoice_mail_bcc',       'label' => t('cfg.label.invoice_mail_bcc'), 'type' => 'email'],
             ['key' => 'invoice_general_info',   'label' => t('cfg.label.invoice_general_info'), 'type' => 'textarea'],
@@ -155,6 +157,8 @@ $groups = [
 }
 .cfg-grid .full { grid-column: 1 / -1; }
 .cfg-grid label { font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 3px; }
+.cfg-grid label.cfg-check { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text); cursor: pointer; margin: 2px 0 0; }
+.cfg-grid label.cfg-check input { width: 18px; height: 18px; margin: 0; flex: none; }
 @media (max-width: 500px) { .cfg-grid { grid-template-columns: 1fr; } .cfg-grid .full { grid-column: 1; } }
 
 .cfg-textarea {
@@ -308,6 +312,14 @@ $groups = [
                     <option value="<?= h((string)$ov) ?>"<?= (string)$val === (string)$ov ? ' selected' : '' ?>><?= h((string)$ol) ?></option>
                     <?php endforeach; ?>
                 </select>
+                <?php elseif ($type === 'checkbox'): ?>
+                <label class="cfg-check">
+                    <input type="checkbox"
+                           id="cfg_<?= h($f['key']) ?>"
+                           data-key="<?= h($f['key']) ?>"
+                           value="1"<?= (string)$val === '1' ? ' checked' : '' ?>>
+                    <span><?= h($f['text'] ?? '') ?></span>
+                </label>
                 <?php elseif ($type === 'secret'): ?>
                 <input
                     type="password"
@@ -759,6 +771,8 @@ async function saveGroup(gid) {
     fields.forEach(function(el) {
         if (el.contentEditable === 'true') {
             params[el.dataset.key] = el.innerHTML;
+        } else if (el.type === 'checkbox') {
+            params[el.dataset.key] = el.checked ? '1' : '0';
         } else {
             params[el.dataset.key] = el.value;
         }

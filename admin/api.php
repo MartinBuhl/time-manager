@@ -249,7 +249,7 @@ switch ($action) {
             'invoice_email', 'invoice_phone', 'invoice_tax_id', 'invoice_tax_number',
             'invoice_iban', 'invoice_bic', 'invoice_bank', 'invoice_account_holder',
             'invoice_hourly_rate', 'billing_min_amount', 'invoice_tax_rate', 'invoice_payment_days',
-            'invoice_number_prefix', 'invoice_number_start', 'invoice_mail_subject',
+            'invoice_number_prefix', 'invoice_number_start', 'invoice_number_yearly', 'invoice_mail_subject',
             'invoice_mail_bcc', 'invoice_general_info', 'invoice_text_template',
             'invoice_mail_template_html', 'invoice_mail_template_plain',
             'github_repo', 'github_token',
@@ -454,13 +454,7 @@ switch ($action) {
             $invoiceText = str_replace('{project}', $firstProject, $rawText) ?: null;
         }
 
-        $prefix = cfg('invoice_number_prefix', 'RE-');
-        $start  = max(1, (int)cfg('invoice_number_start', '1'));
-
-        $seqRow  = db()->query('SELECT COALESCE(MAX(invoice_seq), 0) FROM tm_invoices')->fetchColumn();
-        $nextSeq = (int)$seqRow > 0 ? (int)$seqRow + 1 : $start;
-
-        $invoiceNumber = $prefix . $nextSeq;
+        [$invoiceNumber, $nextSeq] = nextInvoiceNumber($invoiceDate);
 
         $billedMinutes = (int)round($totalRoundedH * 60);
 
